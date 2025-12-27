@@ -16,6 +16,25 @@ async def create_product(product_data: ProductCreate, db: AsyncSession = Depends
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     
+@router.patch("/", response_model=ProductResponse)
+async def update_product(product_data: ProductUpdate, db: AsyncSession = Depends(get_db)):
+    try:
+        return ProductService.update_product(db=db, product_data=product_data)
+    except ValueError as ve:
+        raise HTTPException(status_code=404, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@router.delete("/{product_id}", response_model=dict)
+async def delete_product(product_id: str, db: AsyncSession = Depends(get_db)):
+    try:
+        ProductService.delete_product(db=db, product_id=product_id)
+        return {"message": "Produto deletado com sucesso."}
+    except ValueError as ve:
+        raise HTTPException(status_code=404, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @router.get("/", response_model=list[ProductResponse])
 async def list_products(db: AsyncSession = Depends(get_db)):
     try:
