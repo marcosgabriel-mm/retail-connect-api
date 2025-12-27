@@ -8,6 +8,7 @@ from models import Users, Store, Product, Inventory
 from routes import users_routes
 from routes import store_routes
 from routes import product_routes
+from routes import inventory_routes
 
 load_dotenv()
 config = dotenv_values(".env")
@@ -24,6 +25,7 @@ app = FastAPI(title="Retail Connect API", version="1.0.0", lifespan=lifespan)
 app.include_router(users_routes.router, prefix="/api/v1")
 app.include_router(store_routes.router, prefix="/api/v1")
 app.include_router(product_routes.router, prefix="/api/v1")
+app.include_router(inventory_routes.router, prefix="/api/v1")
 
 @app.get("/api/v1/", tags=["Root"])
 async def read_root():
