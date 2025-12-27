@@ -23,9 +23,9 @@ class Database:
     def create_tables(self):
         try:
             Base.metadata.create_all(bind=self.engine)
-            print("Tabelas criadas com sucesso no banco de dados.")
+            print("\t  Tabelas criadas com sucesso no banco de dados.")
         except Exception as e:
-            raise RuntimeError(f"Falha ao criar tabelas no banco de dados: {e}")
+            raise RuntimeError(f"\t  Falha ao criar tabelas no banco de dados: {e}")
     
     def get_engine(self):
         return self.engine

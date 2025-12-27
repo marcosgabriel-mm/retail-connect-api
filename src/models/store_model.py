@@ -22,5 +22,5 @@ class Store(Base):
         nullable=True
     )
 
-    manager = relationship("Users", back_populates="store")   
+    manager = relationship("Users", back_populates="managed_stores")  
     inventory_items = relationship("Inventory", back_populates="store", cascade="all, delete-orphan") 
