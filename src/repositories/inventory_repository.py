@@ -22,8 +22,37 @@ class InventoryRepository:
         return inventory
     
     @staticmethod
+    def update_inventory_item(db: Session, update_data: InventoryUpdate) -> InventoryModel:
+        inventory = db.get(InventoryModel, update_data.id)
+        
+        if update_data.quantity is not None:
+            inventory.quantity = update_data.quantity
+        
+        if update_data.last_restock_date is not None:
+            inventory.last_restock_date = update_data.last_restock_date
+        
+        db.commit()
+        db.refresh(inventory)
+        return inventory
+
+    @staticmethod
     def get_by_product_and_store(db: Session, product_id: str, store_id: str) -> InventoryModel | None:
         return db.query(InventoryModel).filter(
             InventoryModel.product_id == product_id,
             InventoryModel.store_id == store_id
         ).first()
+    
+    @staticmethod
+    def get_by_id(db: Session, inventory_id: str) -> InventoryModel | None:
+        return db.get(InventoryModel, inventory_id)
+    
+    @staticmethod
+    def delete_inventory_item_by_id(db: Session, inventory_id: str) -> bool:
+        inventory = db.get(InventoryModel, inventory_id)
+        if not inventory:
+            return False
+        
+        db.delete(inventory)
+        db.commit()
+        return True
+        
