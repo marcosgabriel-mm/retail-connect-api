@@ -35,3 +35,34 @@ class InventoryService:
             raise ValueError("Item de inventário não encontrado.")
         
         return InventoryRepository.delete_inventory_item_by_id(db, inventory_id)
+    
+    @staticmethod
+    def list_inventory_items(db: Session):
+        return InventoryRepository.get_all(db)
+    
+    @staticmethod
+    def get_inventory_item_by_id(db: Session, inventory_id: str):
+        inventory_item = InventoryRepository.get_by_id(db, inventory_id)
+
+        if not inventory_item:
+            raise ValueError("Item de inventário não encontrado.")
+        
+        return inventory_item
+    
+    @staticmethod
+    def get_inventory_item_by_product(db: Session, product_id: str):
+        inventory_item = InventoryRepository.get_by_product(db, product_id)
+
+        if not inventory_item:
+            raise ValueError("Item de inventário não encontrado para esse produto na loja especificada.")
+        
+        return inventory_item
+
+    @staticmethod
+    def get_inventory_item_by_store(db: Session, store_id: str):
+        inventory_items = InventoryRepository.get_by_store(db, store_id)
+
+        if not inventory_items:
+            raise ValueError("Nenhum item de inventário encontrado para essa loja.")
+        
+        return inventory_items

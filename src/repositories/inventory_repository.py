@@ -55,4 +55,24 @@ class InventoryRepository:
         db.delete(inventory)
         db.commit()
         return True
+    
+    @staticmethod
+    def get_all(db: Session) -> List[InventoryModel]:
+        return db.query(InventoryModel).all()
+    
+    @staticmethod
+    def get_by_id(db: Session, inventory_id: str) -> InventoryModel | None:
+        return db.get(InventoryModel, inventory_id)
+    
+    @staticmethod
+    def get_by_store(db: Session, store_id: str) -> List[InventoryModel]:
+        return db.query(InventoryModel).filter(
+            InventoryModel.store_id == store_id
+        ).all()
+    
+    @staticmethod
+    def get_by_product(db: Session, product_id: str) -> List[InventoryModel]:
+        return db.query(InventoryModel).filter(
+            InventoryModel.product_id == product_id
+        ).all()
         
