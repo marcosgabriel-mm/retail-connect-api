@@ -17,4 +17,4 @@ class Users(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
     role = Column(String, nullable=False, default="client")  # e.g., 'manager', employee, 'client', etc.
 
-    store = relationship("Store", back_populates="manager")
+    stores = relationship("Store", back_populates="manager")

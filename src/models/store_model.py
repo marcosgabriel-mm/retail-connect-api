@@ -6,7 +6,7 @@ from uuid import uuid4
 from database import Base
 
 class Store(Base):
-    __tablename__ = "store"
+    __tablename__ = "stores"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid4)
     name = Column(String, nullable=False)
@@ -22,4 +22,5 @@ class Store(Base):
         nullable=True
     )
 
-    manager = relationship("Users", back_populates="store")    
+    manager = relationship("Users", back_populates="store")   
+    inventory_items = relationship("Inventory", back_populates="store", cascade="all, delete-orphan") 
