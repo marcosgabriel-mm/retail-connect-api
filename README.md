@@ -1,36 +1,28 @@
 # Retail Connect
 
-API RESTful para gerenciamento de dados de varejo (usuários, clientes, produtos, etc.)
+Uma solução de backend robusta desenvolvida para gerenciar o ecossistema de operações de mercado. A API gerencia de forma centralizada o fluxo entre Usuários, Lojas e Produtos, com um diferencial estratégico focado na gestão de inventário.
 
 ## 🚀 Tecnologias Utilizadas
 
 ### **FastAPI**
-Framework web moderno e de alta performance para construção de APIs com Python. Escolhido por:
-- Validação automática de dados com Pydantic
-- Documentação automática (Swagger/OpenAPI)
-- Alta performance
-- Suporte nativo a async/await
+A escolha pelo **FastAPI** se dá pela sua agilidade no desenvolvimento. Além disso, há o suporte nativo a operações assincronas que é ideal para esse tipo de aplicação, que o sistema não pode travar. Outrossim, é a geração automatica de documentação via **Swagger UI**, que facilita os teste das rotas sem a necessidade de ferramentas externas.
 
 ### **SQLAlchemy**
-ORM para Python:
-- Abstração do banco de dados
-- Facilita migrations e versionamento do schema
-- Proteção contra SQL injection
+A utilização do **SQLAlchemy** foi para ter uma abstração do banco de dados, desse modo protegendo contra *SQL injection*. Além disso permitiu isolar a logica de acesso ao banco de dados de outros componentes do sistema, além de também facilitar a gestão de relacionamentos entre tabelas.
 
 ### **Pydantic**
-Validação de dados usando Python type hints:
-- Validação automática de request/response
-- Serialização/deserialização de dados
-- Documentação clara dos schemas
-- Erros descritivos para o usuário
+O **Pydantic** foi fundamental para garantir o **contrato de dados**. Usado para validar os inputs antes mesmo de processá-los. Desse modo, podendo garantir que preços, nomes ou campos sspecíficos sejam precisos e sigam o padrão esperado, evitando a inseção de dados errados ou inválidos no banco de dados.
+
+### **Bcrypt**
+Mesmo não tendo login, decidi por colocar essa biblioteca por padrão de segurança em senhas. Por padrões nas tabelas de usuário decidi colocar senha e criptografá-las para proteger as informações do usuário.
 
 ## 📁 Estrutura do Projeto
 
 ```
 src/
-├── models/         # Modelos do banco (SQLAlchemy)
-├── schemas/        # Validação de dados (Pydantic)
-├── repositories/   # Camada de acesso aos dados (CRUD)
+├── models/         # Modelos do banco
+├── schemas/        # Validação de dados
+├── repositories/   # Camada de acesso aos dados
 ├── services/       # Regras de negócio
 ├── routes/         # Endpoints da API
 ├── database.py     # Configuração do banco
@@ -42,15 +34,9 @@ src/
 **Separação de Responsabilidades (Clean Architecture)**
 - **Models**: Define a estrutura do banco de dados
 - **Schemas**: Valida entrada/saída de dados da API
-- **Repositories**: Isola operações de banco (facilita testes e mudanças)
-- **Services**: Contém lógica de negócio (reutilizável)
+- **Repositories**: Isola operações de banco
+- **Services**: Contém lógica de negócio
 - **Routes**: Define apenas os endpoints HTTP
-
-**Vantagens:**
-- ✅ Manutenção facilitada
-- ✅ Reutilização de código 
-- ✅ Escalabilidade
-- ✅ Responsabilidades bem definidas
 
 ## 🔧 Configuração
 
@@ -85,14 +71,9 @@ API_PORT=8000
 DATABASE_URL=postgresql://user:password@localhost:5432/database_name
 ```
 
-6. Inicie o servidor:
-```bash
-uvicorn src.app:app --reload --port 8000
+5. Inicie o servidor:
 ```
-
-7. Acesse a documentação interativa:
-```
-http://localhost:8000/docs
+uvicorn src.app:app --port 8000
 ```
 
 ## 📚 Documentação da API
@@ -100,7 +81,3 @@ http://localhost:8000/docs
 A documentação interativa estará disponível em:
 - Swagger UI: `http://localhost:8000/docs`
 - ReDoc: `http://localhost:8000/redoc`
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT.
