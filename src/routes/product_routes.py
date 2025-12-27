@@ -15,3 +15,19 @@ async def create_product(product_data: ProductCreate, db: AsyncSession = Depends
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+@router.get("/", response_model=list[ProductResponse])
+async def list_products(db: AsyncSession = Depends(get_db)):
+    try:
+        return ProductService.get_all(db=db)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+    
+@router.get("/{product_id}", response_model=ProductResponse)
+async def get_product(product_id: str, db: AsyncSession = Depends(get_db)):
+    try:
+        return ProductService.get_by_id(db=db, product_id=product_id)
+    except ValueError as ve:
+        raise HTTPException(status_code=404, detail=str(ve))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
