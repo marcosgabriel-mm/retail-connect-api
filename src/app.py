@@ -1,15 +1,25 @@
 from fastapi import FastAPI
 from dotenv import load_dotenv, dotenv_values
+from contextlib import asynccontextmanager
 
 from database import Database
+from routes import users_routes
 
 load_dotenv()
 config = dotenv_values(".env")
 
 db = Database(db_url=str(config.get("DATABASE_URL")))
-app = FastAPI(title="Retail Connect API", version="1.0.0", openapi_prefix="/api/v1")
 
-@app.get("/")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    db.create_tables()
+    yield
+
+app = FastAPI(title="Retail Connect API", version="1.0.0", lifespan=lifespan)
+
+app.include_router(users_routes.router, prefix="/api/v1")
+
+@app.get("/api/v1/", tags=["Root"])
 async def read_root():
     return {"message": "Bem-vindo à API Retail Connect!"}
 
