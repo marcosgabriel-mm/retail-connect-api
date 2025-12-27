@@ -40,3 +40,12 @@ class UsersService:
     @staticmethod
     def get_all_users(db: Session):
         return UsersRepository.get_all(db)
+    
+    @staticmethod
+    def get_user_by_id(db: Session, user_id: str):
+        user = UsersRepository.get_by_id(db, user_id)
+
+        if not user:
+            raise ValueError("Usuário não encontrado.")
+
+        return user

@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import Optional
 from uuid import UUID
 
 class UserBase(BaseModel):
@@ -7,14 +8,16 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str
+    role: str | None = "client"  
 
 class UserResponse(UserBase):
     id: UUID
+    role: str
 
 class UserUpdate(BaseModel):
     id: UUID
-    name: str | None = None
-    email: str | None = None
+    name: Optional[str] = None
+    email: Optional[str] = None
 
     class Config:
         from_attributes = True

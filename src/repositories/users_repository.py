@@ -13,7 +13,7 @@ class UsersRepository:
     
     @staticmethod
     def get_by_id(db: Session, user_id: str) -> UsersModel | None:
-        return db.query(UsersModel).filter(UsersModel.id == user_id).first()
+        return db.get(UsersModel, user_id)
     
     @staticmethod
     def create(db: Session, user_data: UserCreate) -> UsersModel:
@@ -25,7 +25,7 @@ class UsersRepository:
                 
     @staticmethod
     def update_by_id(db: Session, update_data: UserUpdate) -> UsersModel | None:
-        user = db.query(UsersModel).filter(UsersModel.id == update_data.id).first()
+        user = db.get(UsersModel, update_data.id)
         if not user:
             return None
         
@@ -38,7 +38,7 @@ class UsersRepository:
     
     @staticmethod
     def delete_by_id(db: Session, user_id: str) -> bool:
-        user = db.query(UsersModel).filter(UsersModel.id == user_id).first()
+        user = db.get(UsersModel, user_id)
         if not user:
             return False
         
